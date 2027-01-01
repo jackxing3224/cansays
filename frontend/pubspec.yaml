@@ -1,0 +1,52 @@
+name: cansays
+description: "Cansays - find, stream and enjoy magnet media."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.6
+  go_router: ^18.2.1
+  http: ^1.7.0
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  video_player: ^2.14.1
+  web: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/app_icon.png
+  fonts:
+    - family: CansaysSans
+      fonts:
+        - asset: assets/fonts/CansaysSans-Regular.otf
+          weight: 400
+        - asset: assets/fonts/CansaysSans-Bold.otf
+          weight: 700
+    - family: CansaysKorean
+      fonts:
+        - asset: assets/fonts/CansaysKorean-Regular.otf
+          weight: 400
+        - asset: assets/fonts/CansaysKorean-Bold.otf
+          weight: 700
+    - family: CansaysDevanagari
+      fonts:
+        - asset: assets/fonts/CansaysDevanagari-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/CansaysDevanagari-Bold.ttf
+          weight: 700

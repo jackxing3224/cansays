@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="description" content="Cansays — search magnets from the public DHT network and stream videos instantly on web, Android and iOS.">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cansays">
+
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Cansays — Find it. Stream it.</title>
+
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; background: #070B1A; }
+    #boot {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(900px 520px at 82% 8%, rgba(6, 182, 212, 0.28), transparent 62%),
+        radial-gradient(820px 600px at 12% 92%, rgba(124, 58, 237, 0.34), transparent 64%),
+        radial-gradient(700px 500px at 55% 45%, rgba(79, 70, 229, 0.26), transparent 70%),
+        #070B1A;
+      color: #F2F5FF;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #boot.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    #boot .grid {
+      position: absolute; inset: 0; opacity: 0.5;
+      background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
+    }
+    #boot .content { position: relative; display: flex; flex-direction: column; align-items: center; padding: 24px; text-align: center; }
+    #boot .logo { width: 104px; height: 104px; filter: drop-shadow(0 18px 36px rgba(79, 70, 229, 0.45)); animation: floaty 3.2s ease-in-out infinite; }
+    #boot .title { margin-top: 22px; font-size: 40px; font-weight: 800; letter-spacing: -1.4px; line-height: 1; }
+    #boot .tagline { margin-top: 10px; font-size: 15px; font-weight: 500; letter-spacing: 0.3px; color: rgba(226, 232, 255, 0.72); }
+    #boot .loader { margin-top: 30px; display: flex; align-items: center; gap: 12px; color: rgba(226, 232, 255, 0.62); font-size: 12.5px; letter-spacing: 0.8px; text-transform: uppercase; }
+    #boot .spinner { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.16); border-top-color: #67E8F9; animation: spin 0.85s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @media (max-width: 480px) {
+      #boot .logo { width: 84px; height: 84px; }
+      #boot .title { font-size: 32px; }
+      #boot .tagline { font-size: 13.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #boot .logo, #boot .spinner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="boot" role="status" aria-live="polite" aria-label="Cansays is loading">
+    <div class="grid"></div>
+    <div class="content">
+      <svg class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4F46E5"/>
+            <stop offset="0.52" stop-color="#7C3AED"/>
+            <stop offset="1" stop-color="#06B6D4"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="120" height="120" rx="34" fill="url(#cg)"/>
+        <path d="M 83.1 80.4 A 30.8 30.8 0 1 1 83.1 39.6" fill="none" stroke="#FFFFFF" stroke-width="10.6" stroke-linecap="round"/>
+        <polygon points="54.6,46.2 76.2,60 54.6,73.8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="93" cy="27" r="5.4" fill="#FFD166"/>
+      </svg>
+      <div class="title">Cansays</div>
+      <div class="tagline">Find it. Stream it.</div>
+      <div class="loader"><span class="spinner"></span><span>Preparing your feed</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function hideBoot() {
+        var boot = document.getElementById('boot');
+        if (!boot) return;
+        boot.classList.add('hide');
+        window.setTimeout(function () { if (boot && boot.parentNode) boot.parentNode.removeChild(boot); }, 520);
+      }
+      window.addEventListener('flutter-first-frame', hideBoot);
+      window.setTimeout(hideBoot, 12000);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

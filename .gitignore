@@ -1,0 +1,54 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+*.orig
+
+# WorkBuddy workspace metadata (never commit session data)
+.workbuddy/
+
+# ---------------------------------------------------------------- Backend
+# Secrets: real SMTP / JWT / DB config must never leave the machine
+backend/.env
+**/.env
+backend/.venv/
+backend/venv/
+backend/storage/
+backend/.pytest_cache/
+**/__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+
+# Demo asset build temp
+backend/demo_assets/_frames/
+
+# --------------------------------------------------------------- Frontend
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/build/
+frontend/coverage/
+frontend/pubspec_overrides.yaml
+
+# Android
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/app/upload-keystore.jks
+**/key.properties
+**/*.jks
+**/*.keystore
+
+# iOS / macOS
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+frontend/ios/Flutter/Generated.xcconfig
+frontend/ios/Flutter/ephemeral/
+
+# ---------------------------------------------------------------- General
+.pytest_cache/
+*.log
+*.tmp

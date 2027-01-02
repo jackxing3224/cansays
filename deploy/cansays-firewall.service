@@ -1,0 +1,12 @@
+[Unit]
+Description=Cansays MySQL tcp/3306 CIDR whitelist
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/bash /opt/cansays/deploy/firewall.sh 36.36.216.0/24
+
+[Install]
+WantedBy=multi-user.target
